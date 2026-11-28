@@ -156,7 +156,6 @@ cask 'slack'  # team chat client
 cask 'zoom'   # video conferencing client
 
 # Media
-cask 'spotify'       # music player
 cask 'transmission'  # client for BitTorrent downloads
 cask 'vlc'           # media player
 
