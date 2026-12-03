@@ -14,9 +14,3 @@ windows:
       - KIT_DEV=1 CLAUDE_KIT_DEV="$PWD" claude --plugin-dir "$PWD"
   - terminal:
       layout: even-horizontal
-      panes:
-        - go:
-            - cd go
-            - clear
-        - shell:
-            -

@@ -1,0 +1,15 @@
+name: spacelift-user-documentation
+root: ~/Projects/Spacelift/user-documentation/
+enable_pane_titles: true
+
+windows:
+  - editor:
+      layout: main-horizontal
+      panes:
+        - nvim:
+            - nvim
+        - terminal:
+  # Loads this checkout as the plugin, rebuilding bin/kit from go/ when it changes.
+  - claude: claude
+  - terminal:
+      layout: even-horizontal
