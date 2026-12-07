@@ -6,6 +6,15 @@ Global instructions for Claude Code, every repository, on top of the claude-kit 
 
 `pr` is a name Claude Code reserves, so kit's PR skill only works as `/kit:pr`. A bare `/pr` being unknown is expected, not a kit bug; don't debug it.
 
+## Writing code
+
+Apply the four `/simplify` angles while writing each change, so a later `/simplify` finds nothing:
+
+- Reuse: before writing new code, search the project's shared modules and the files next to the change for something that already does it, and call that.
+- Simplification: no state that can be derived, no second copy of a block, string, or constant, no name or flag used once, no wrapper that only forwards.
+- Efficiency: no I/O or computation that a cache, a caller, or an earlier step already has, and no independent work run one after another. Know the defaults of the client or library before adding a call.
+- Altitude: fix the cause where it lives. A special case added to shared code means the fix sits too shallow.
+
 ## Repo boot
 
 On the first substantive action in a repo:
