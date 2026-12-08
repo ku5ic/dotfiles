@@ -10,17 +10,14 @@ set -euo pipefail
 #   - other  : asdf latest <plugin> (best-effort fallback)
 #
 # Default behavior is dry run. Pass --write to update the file in place.
-# Pass --install to also run `asdf install` for each new version (implies --write).
+# Pass --install to also run `asdf install` for each new version and for any
+# kept pin that isn't installed (implies --write).
 #
 # Requires: asdf (>= 0.16), curl, awk, sed, sort. jq is optional but recommended.
-
-# ---------- config ----------
 
 TOOL_VERSIONS_FILE="${TOOL_VERSIONS_FILE:-.tool-versions}"
 WRITE=0
 INSTALL=0
-
-# ---------- args ----------
 
 usage() {
   cat <<'EOF'
@@ -28,7 +25,8 @@ Usage: asdf-update-tool-versions [options] [path-to-.tool-versions]
 
 Options:
   -w, --write       Rewrite the file in place after computing updates.
-  -i, --install     Run `asdf install` for each new version. Implies --write.
+  -i, --install     Run `asdf install` for each new version and each missing
+                    pinned version. Implies --write.
   -h, --help        Show this help.
 
 Without flags the script prints a diff and exits 0.
@@ -67,8 +65,6 @@ if [[ ! -f "$TOOL_VERSIONS_FILE" ]]; then
   exit 1
 fi
 
-# ---------- deps ----------
-
 need() {
   command -v "$1" >/dev/null 2>&1 || {
     echo "error: $1 is required" >&2
@@ -84,8 +80,6 @@ need asdf
 HAS_JQ=0
 command -v jq >/dev/null 2>&1 && HAS_JQ=1
 
-# ---------- helpers ----------
-
 # Compare two semver-ish version strings. Echoes the larger one. Ignores
 # pre-release suffixes by trimming at the first non [0-9.] character.
 vmax() {
@@ -99,8 +93,6 @@ minor_of() {
   local v="$1"
   echo "${v%.*}"
 }
-
-# ---------- resolvers ----------
 
 # Node: latest LTS major, latest patch.
 # Source: https://nodejs.org/dist/index.json (entries with "lts" != false).
@@ -209,8 +201,6 @@ policy_for_plugin() {
   esac
 }
 
-# ---------- main ----------
-
 # Read the file, preserving order. We process line by line so comments and
 # blank lines round-trip cleanly.
 declare -a ORDERED_LINES=()
@@ -273,10 +263,13 @@ declare -A INSTALL_FAILED=()
 if [[ $INSTALL -eq 1 ]]; then
   for row in "${UPDATES[@]}"; do
     IFS='|' read -r p _c n _pol s <<<"$row"
-    [[ "$s" == "update" ]] || continue
+    # A row that keeps its pin has n == current; install it only when missing.
+    if [[ "$s" != "update" ]] && asdf where "$p" "$n" >/dev/null 2>&1; then
+      continue
+    fi
     echo "installing $p $n ..."
     if ! asdf install "$p" "$n"; then
-      echo "  install failed for $p $n; will not pin this tool" >&2
+      echo "  install failed for $p $n; leaving its pin unchanged" >&2
       INSTALL_FAILED["$p"]=1
     fi
   done
