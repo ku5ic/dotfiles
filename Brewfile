@@ -127,7 +127,7 @@ cask 'claude-code@latest'         # the Claude Code CLI pinned to the latest cha
 cask 'neovide-app'                # graphical frontend for Neovim
 cask 'orbstack'                   # container runtime for local development, replaces Docker Desktop
 cask 'owenthereal/upterm/upterm'  # shares terminal sessions securely over the web
-cask 'postman'                    # client for building HTTP API requests by hand
+# cask 'postman'                    # client for building HTTP API requests by hand
 cask 'tableplus'                  # macOS GUI for PostgreSQL, MySQL, SQLite, and other databases
 cask 'visual-studio-code'         # secondary editor for tasks Neovim is not used for
 cask 'wezterm'                    # primary terminal emulator, configured under config/wezterm
