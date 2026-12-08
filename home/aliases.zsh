@@ -99,6 +99,9 @@ alias vi='nvim'
 # Override the default `tree` command to remove color codes for better readability in terminals that don't support them
 function tree() { command tree -n "$@" | sed 's/\x1b\[[0-9;]*m//g'; }
 
+# Override ruby title command to use the Homebrew-installed version of Tilt, ensuring compatibility and avoiding conflicts with system versions.
+alias tilt=/opt/homebrew/bin/tilt
+
 #
 # Load custom completion helpers written as .sh files
 for completion_script in "$DOTFILES_DIR/completions/"*.sh; do
