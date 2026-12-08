@@ -20,6 +20,7 @@ local function setup_mason()
   require("mason-tool-installer").setup({
     ensure_installed = {
       "eslint",
+      "golangci-lint",
       "js-debug-adapter",
       "prettier",
       "prettierd",
