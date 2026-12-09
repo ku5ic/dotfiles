@@ -253,6 +253,9 @@
     "typescript-patterns": "name-only",
     "vue-patterns": "name-only"
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
   "statusLine": {
     "type": "command",
     "command": "~/.claude/plugins/marketplaces/ku5ic/bin/kit statusline",
@@ -268,7 +271,8 @@
       "source": {
         "source": "github",
         "repo": "spacelift-io/engineering-agent-skills"
-      }
+      },
+      "autoUpdate": true
     },
     "ku5ic": {
       "source": {
@@ -295,12 +299,12 @@
       "effortLevel": "medium"
     }
   },
-  "awaySummaryEnabled": false,
   "pluginConfigs": {
     "kit@ku5ic": {
       "options": {
         "preset": "default",
-        "reply_length": "terse"
+        "reply_length": "terse",
+        "reply_slack": "25%"
       }
     }
   },
@@ -315,6 +319,7 @@
   "editorMode": "vim",
   "autoCompactEnabled": false,
   "crossSessionInbound": "accept",
+  "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": true,
   "autoMode": {
     "allow": ["$defaults"],
