@@ -90,7 +90,7 @@ o.smartcase = true
 -- 8. Spelling
 o.spell = true
 o.spelllang = { "en_us" }
-o.spellsuggest = { "best", 9 }
+o.spellsuggest = "best,9"
 o.spelloptions = "camel"
 
 -- 9. Clipboard / splits / misc
