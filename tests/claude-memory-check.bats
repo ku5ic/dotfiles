@@ -6,20 +6,21 @@
 setup() {
   SCRIPT="$BATS_TEST_DIRNAME/../scripts/claude_memory_check.sh"
   MEMORY="$BATS_TEST_TMPDIR/memory"
-  mkdir -p "$MEMORY/general" "$MEMORY/app" "$MEMORY/.git"
+  mkdir -p "$MEMORY/.git"
   printf '# claude-memory\n' >"$MEMORY/README.md"
   : >"$MEMORY/MEMORY.md"
   memory general/one
-  memory app/two
+  memory owner/app/two
 }
 
-# memory <folder>/<slug>: a valid memory file plus its index line
+# memory <path>/<slug>: a valid memory file plus its index line
 memory() {
   memory_file "$1"
   printf -- '- [Title](%s.md) - hook\n' "$1" >>"$MEMORY/MEMORY.md"
 }
 
 memory_file() {
+  mkdir -p "$(dirname "$MEMORY/$1")"
   printf -- '---\nname: %s\ndescription: a fact\n---\n\nFact.\n' "${1##*/}" >"$MEMORY/$1.md"
 }
 
@@ -58,11 +59,39 @@ check() {
   memory stray
   check
   [ "$status" -eq 1 ]
-  [ "$output" = "stray.md: not in a folder" ]
+  [ "$output" = "stray.md: not in general/ or <owner>/<project>/" ]
+}
+
+@test "a project folder without an owner is reported" {
+  memory app/three
+  check
+  [ "$status" -eq 1 ]
+  [ "$output" = "app/three.md: not in general/ or <owner>/<project>/" ]
+}
+
+@test "a memory below a project folder is reported" {
+  memory owner/app/deep/three
+  check
+  [ "$status" -eq 1 ]
+  [ "$output" = "owner/app/deep/three.md: not in general/ or <owner>/<project>/" ]
+}
+
+@test "a folder inside general is reported" {
+  memory general/deep/three
+  check
+  [ "$status" -eq 1 ]
+  [ "$output" = "general/deep/three.md: not in general/ or <owner>/<project>/" ]
+}
+
+@test "a project memory missing from the index is reported" {
+  memory_file owner/app/three
+  check
+  [ "$status" -eq 1 ]
+  [ "$output" = "owner/app/three.md: not in MEMORY.md" ]
 }
 
 @test "the same slug in two folders is reported" {
-  memory app/one
+  memory owner/app/one
   check
   [ "$status" -eq 1 ]
   [ "$output" = "one.md: in more than one folder" ]

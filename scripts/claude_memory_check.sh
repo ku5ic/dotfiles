@@ -2,7 +2,6 @@
 # Report structural problems in the Claude memory directory, one per line.
 # Exits 0 when there are none, 1 when there are, 2 when the directory is missing.
 set -euo pipefail
-shopt -s nullglob
 
 # Claude Code loads no more of MEMORY.md than this.
 readonly MAX_LINES=200
@@ -22,6 +21,11 @@ problem() {
 
 index_links() {
   grep -oE '\]\([^)]+\.md\)' MEMORY.md | sed -E 's/^\]\((.*)\)$/\1/' || true
+}
+
+# Every memory file, relative to the memory directory.
+memory_files() {
+  find . -name '.?*' -prune -o -type f -name '*.md' ! -path ./MEMORY.md ! -path ./README.md -print | sed 's#^\./##' | sort
 }
 
 check_index() {
@@ -52,26 +56,26 @@ check_memory() {
   esac
 }
 
+check_files() {
+  local file
+  while IFS= read -r file; do
+    if [[ "$file" =~ ^(general|[^/]+/[^/]+)/[^/]+$ && "$file" != general/*/* ]]; then
+      check_memory "$file"
+    else
+      problem "$file: not in general/ or <owner>/<project>/"
+    fi
+  done < <(memory_files)
+}
+
 check_slugs() {
   local slug
   while IFS= read -r slug; do
-    [[ -z "$slug" ]] || problem "$slug: in more than one folder"
-  done <<<"$(printf '%s\n' */*.md | sed 's#.*/##' | sort | uniq -d)"
-}
-
-check_root() {
-  local file
-  for file in *.md; do
-    case "$file" in
-    MEMORY.md | README.md) ;;
-    *) problem "$file: not in a folder" ;;
-    esac
-  done
+    problem "$slug: in more than one folder"
+  done < <(memory_files | sed 's#.*/##' | sort | uniq -d)
 }
 
 check_index
-check_root
-for file in */*.md; do check_memory "$file"; done
+check_files
 check_slugs
 
 ((problems == 0))

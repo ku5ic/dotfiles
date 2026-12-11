@@ -1,6 +1,6 @@
 ---
 name: memory-sync
-description: Sync ~/claude-memory with GitHub, import machine-local memories, merge duplicates, settle contradictions, and file each memory in its project folder. Use when the user types /memory-sync.
+description: Sync ~/claude-memory with GitHub, import machine-local memories, merge duplicates, settle contradictions, and file each memory in its owner/project folder. Use when the user types /memory-sync.
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ disable-model-invocation: true
 
 Sources: every `memory/` under `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/`, and `~/claude-memory.local`.
 
-- A source's project is the git top level of the `cwd` in its transcripts. The folder name is ambiguous, since `-` in it can be `/`, `.`, or `-`. With no transcript, propose a name and ask.
+- A source's project is the `<owner>/<project>` of the `origin` remote in the `cwd` its transcripts name. The folder name is ambiguous, since `-` in it can be `/`, `.`, or `-`. With no transcript or no `origin`, propose a name and ask.
 - A fact already in `~/claude-memory` isn't imported again. Import what the source adds.
 - Never overwrite a file. The same slug with a different fact gets a new slug.
 
