@@ -85,3 +85,5 @@
 
 [includeIf "gitdir:~/Projects/Spacelift/"]
 	path = ~/Projects/Spacelift/.gitconfig
+[url "git@github.com:"]
+	insteadOf = https://github.com/
