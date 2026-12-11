@@ -62,3 +62,15 @@ run_install() {
   [ "$(cat "$INSTALL_LOG")" = "foo 2.0.0" ]
   [ "$(cat "$TOOL_VERSIONS")" = "foo 2.0.0" ]
 }
+
+@test "--install updates a symlink's target and keeps the symlink" {
+  local target="$BATS_TEST_TMPDIR/tool-versions"
+  echo "foo 1.0.0" >"$target"
+  ln -s "$target" "$TOOL_VERSIONS"
+
+  run_install
+
+  [ "$status" -eq 0 ]
+  [ -L "$TOOL_VERSIONS" ]
+  [ "$(cat "$target")" = "foo 2.0.0" ]
+}

@@ -305,8 +305,8 @@ for line in "${ORDERED_LINES[@]}"; do
   fi
 done
 
-mv "$tmp" "$TOOL_VERSIONS_FILE"
-trap - EXIT
+# cp, not mv: mv would replace a symlinked .tool-versions with a regular file.
+cp "$tmp" "$TOOL_VERSIONS_FILE"
 
 echo
 echo "wrote $TOOL_VERSIONS_FILE"
