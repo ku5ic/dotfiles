@@ -1,7 +1,4 @@
 {
-  "trustedformulae": [
-    "devdotfast/tap/diffr"
-  ],
   "trustedtaps": [
     "jesseduffield/lazygit",
     "owenthereal/upterm"

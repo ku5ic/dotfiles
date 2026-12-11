@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-tap 'devdotfast/tap', trusted: { formula: ['diffr'] }
 tap 'jesseduffield/lazygit', trusted: true
 tap 'owenthereal/upterm', trusted: true
 
@@ -43,7 +42,6 @@ brew 'dust'       # disk usage explorer with a tree view
 brew 'procs'      # modern ps replacement with tree and color output
 
 # Git and code review
-brew 'devdotfast/tap/diffr'  # structural diff viewer behind the /diffr pane, coexists with difftastic
 brew 'difftastic'            # structural diff tool wired in as GIT_EXTERNAL_DIFF
 brew 'gh'                    # the GitHub CLI for PR, issue, and repo workflows
 brew 'git'                   # version control, kept current independent of the Xcode Command Line Tools
