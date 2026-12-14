@@ -9,6 +9,7 @@ set -euo pipefail
 #   - ruby   : latest stable (no LTS exists)
 #   - other  : asdf latest <plugin> (best-effort fallback)
 #
+# Every run starts with `asdf plugin update --all`.
 # Default behavior is dry run. Pass --write to update the file in place.
 # Pass --install to also run `asdf install` for each new version and for any
 # kept pin that isn't installed (implies --write).
@@ -76,6 +77,9 @@ need awk
 need sed
 need sort
 need asdf
+
+# `asdf latest` and `asdf install` only see versions the plugin already knows.
+asdf plugin update --all
 
 HAS_JQ=0
 command -v jq >/dev/null 2>&1 && HAS_JQ=1
