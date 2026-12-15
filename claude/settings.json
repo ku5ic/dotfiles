@@ -269,8 +269,7 @@
     "ruby-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "kit@ku5ic": true,
-    "revdiff@revdiff": true
+    "kit@ku5ic": true
   },
   "extraKnownMarketplaces": {
     "spacelift-engineering": {
@@ -284,13 +283,6 @@
       "source": {
         "source": "github",
         "repo": "ku5ic/claude-kit"
-      },
-      "autoUpdate": true
-    },
-    "revdiff": {
-      "source": {
-        "source": "github",
-        "repo": "umputun/revdiff"
       },
       "autoUpdate": true
     }

@@ -94,8 +94,7 @@ create_symlinks() {
 }
 
 # Personal Claude config is linked from claude/; claude-kit itself is a plugin
-# from ku5ic/claude-kit, whose marketplace clone also supplies the rules and
-# the bin/ scripts on PATH.
+# from ku5ic/claude-kit, whose marketplace clone puts the bin/ scripts on PATH.
 setup_claude() {
   mkdir -p ~/.claude
   local entry
@@ -108,24 +107,15 @@ setup_claude() {
     return
   fi
   [[ -d ~/.claude/plugins/marketplaces/ku5ic ]] || claude plugin marketplace add ku5ic/claude-kit
-  [[ -d ~/.claude/plugins/marketplaces/revdiff ]] || claude plugin marketplace add umputun/revdiff
 
-  local plugins=(
-    kit@ku5ic
-    revdiff@revdiff
-    gopls-lsp@claude-plugins-official
-    lua-lsp@claude-plugins-official
-    pyright-lsp@claude-plugins-official
-    ruby-lsp@claude-plugins-official
-    typescript-lsp@claude-plugins-official
-  )
+  # enabledPlugins in settings.json is the plugin list. `claude plugin details`
+  # resolves any plugin a marketplace lists, installed or not, so only the
+  # installed list tells which ones are missing.
   local installed plugin
-  # `claude plugin details` resolves any plugin a marketplace lists, installed
-  # or not, so only the installed list tells which ones are missing.
   installed="$(claude plugin list --json | jq -r '.[].id')"
-  for plugin in "${plugins[@]}"; do
-    [[ $'\n'"$installed"$'\n' == *$'\n'"$plugin"$'\n'* ]] || claude plugin install "$plugin"
-  done
+  while IFS= read -r plugin; do
+    grep -qxF "$plugin" <<<"$installed" || claude plugin install "$plugin"
+  done < <(jq -r '.enabledPlugins | to_entries[] | select(.value) | .key' "$DOTFILES_DIR/claude/settings.json")
 
   claude mcp get context7 >/dev/null 2>&1 || claude mcp add -s user context7 -- npx -y @upstash/context7-mcp
   claude mcp get foxhole >/dev/null 2>&1 || claude mcp add -s user foxhole -- foxhole mcp

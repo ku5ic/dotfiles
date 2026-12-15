@@ -36,8 +36,8 @@ export PYTHONDONTWRITEBYTECODE=1
 export PYTHON_CONFIGURE_OPTS="--enable-framework"
 
 # revdiff: review history holds diffs and annotations, so it stays out of
-# config/revdiff, which is linked from this public repo. The plugin's history
-# reader reads this variable too, and revdiff's config can't expand ~.
+# config/revdiff, which is linked from this public repo. revdiff's config
+# can't expand ~, so the path is set here.
 export REVDIFF_HISTORY_DIR="$HOME/.local/state/revdiff/history"
 
 # Added by OrbStack: command-line tools and integration
