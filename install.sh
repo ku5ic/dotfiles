@@ -113,6 +113,11 @@ setup_claude() {
   local plugins=(
     kit@ku5ic
     revdiff@revdiff
+    gopls-lsp@claude-plugins-official
+    lua-lsp@claude-plugins-official
+    pyright-lsp@claude-plugins-official
+    ruby-lsp@claude-plugins-official
+    typescript-lsp@claude-plugins-official
   )
   local installed plugin
   # `claude plugin details` resolves any plugin a marketplace lists, installed

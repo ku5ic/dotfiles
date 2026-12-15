@@ -263,6 +263,11 @@
     "refreshInterval": 1
   },
   "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "ruby-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
     "kit@ku5ic": true,
     "revdiff@revdiff": true

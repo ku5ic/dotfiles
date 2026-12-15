@@ -67,6 +67,13 @@ brew 'shellcheck'  # static analysis for shell scripts, used by claude-kit's for
 brew 'shfmt'       # formatter for shell scripts
 brew 'stylua'      # formatter for Lua code
 
+# Language servers, run by Claude Code's code intelligence plugins
+brew 'gopls'                       # Go server for the gopls-lsp plugin
+brew 'lua-language-server'         # Lua server for the lua-lsp plugin
+brew 'pyright'                     # Python server for the pyright-lsp plugin
+brew 'ruby-lsp'                    # Ruby server for the ruby-lsp plugin
+brew 'typescript-language-server'  # TypeScript and JavaScript server for the typescript-lsp plugin
+
 # Languages, runtimes and build
 brew 'asdf'     # runtime version manager driving Node, Ruby, Python via .tool-versions
 brew 'openssl'  # the TLS toolkit linked against by asdf-built Rubies, Pythons, and other compiled deps
