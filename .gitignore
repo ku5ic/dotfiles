@@ -1,6 +1,3 @@
-# Linked by the claude-kit plugin's install-rules.sh (~/.claude/rules points here).
-claude/rules/claude-kit
-
 # Work skills with internal project IDs and links; this repo is public.
 claude/skills/fe-bugsnag-handler/
 
@@ -9,6 +6,13 @@ config/gh/hosts.yml
 
 # Homebrew's lock beside trust.json.
 config/homebrew/*.lock
+
+# revdiff review history, diffs and annotations from any repo; REVDIFF_HISTORY_DIR
+# points it outside, this catches a revdiff started without that variable.
+config/revdiff/history/
+
+# revdiff writes its bundled themes here on first run.
+config/revdiff/themes/
 
 ### OSX ###
 .DS_Store

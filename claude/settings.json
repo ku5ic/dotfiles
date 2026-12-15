@@ -264,7 +264,8 @@
   },
   "enabledPlugins": {
     "security-guidance@claude-plugins-official": true,
-    "kit@ku5ic": true
+    "kit@ku5ic": true,
+    "revdiff@revdiff": true
   },
   "extraKnownMarketplaces": {
     "spacelift-engineering": {
@@ -278,6 +279,13 @@
       "source": {
         "source": "github",
         "repo": "ku5ic/claude-kit"
+      },
+      "autoUpdate": true
+    },
+    "revdiff": {
+      "source": {
+        "source": "github",
+        "repo": "umputun/revdiff"
       },
       "autoUpdate": true
     }

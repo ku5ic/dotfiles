@@ -48,6 +48,7 @@ brew 'git'                   # version control, kept current independent of the 
 brew 'git-absorb'            # auto-generate fixup commits that absorb staged hunks into the right prior commit
 brew 'git-delta'             # diff pager with syntax highlighting, set as core.pager
 brew 'lazygit'               # terminal git UI bound to the lg alias
+brew 'revdiff'               # TUI diff reviewer whose Claude Code plugin returns line annotations
 brew 'tig'                   # terminal git history browser
 
 # Code analysis and architecture

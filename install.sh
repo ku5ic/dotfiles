@@ -99,7 +99,7 @@ create_symlinks() {
 setup_claude() {
   mkdir -p ~/.claude
   local entry
-  for entry in settings.json CLAUDE.md rules skills claude-kit.local.yml; do
+  for entry in settings.json CLAUDE.md skills claude-kit.local.yml; do
     link "$DOTFILES_DIR/claude/$entry" ~/.claude/"$entry"
   done
 
@@ -108,9 +108,19 @@ setup_claude() {
     return
   fi
   [[ -d ~/.claude/plugins/marketplaces/ku5ic ]] || claude plugin marketplace add ku5ic/claude-kit
-  claude plugin details kit >/dev/null 2>&1 || claude plugin install kit@ku5ic
-  ~/.claude/plugins/marketplaces/ku5ic/install-rules.sh
-  claude plugin details coderabbit >/dev/null 2>&1 || claude plugin install coderabbit@claude-plugins-official
+  [[ -d ~/.claude/plugins/marketplaces/revdiff ]] || claude plugin marketplace add umputun/revdiff
+
+  local plugins=(
+    kit@ku5ic
+    revdiff@revdiff
+  )
+  local installed plugin
+  # `claude plugin details` resolves any plugin a marketplace lists, installed
+  # or not, so only the installed list tells which ones are missing.
+  installed="$(claude plugin list --json | jq -r '.[].id')"
+  for plugin in "${plugins[@]}"; do
+    [[ $'\n'"$installed"$'\n' == *$'\n'"$plugin"$'\n'* ]] || claude plugin install "$plugin"
+  done
 
   claude mcp get context7 >/dev/null 2>&1 || claude mcp add -s user context7 -- npx -y @upstash/context7-mcp
   claude mcp get foxhole >/dev/null 2>&1 || claude mcp add -s user foxhole -- foxhole mcp
