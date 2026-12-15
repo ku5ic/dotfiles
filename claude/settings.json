@@ -329,6 +329,7 @@
   "autoMemoryEnabled": true,
   "autoMemoryDirectory": "~/claude-memory",
   "theme": "auto",
+  "tui": "fullscreen",
   "editorMode": "vim",
   "autoCompactEnabled": false,
   "crossSessionInbound": "accept",
