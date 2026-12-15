@@ -23,7 +23,7 @@ trap 'kill "$KEEPALIVE_PID" 2>/dev/null || true' EXIT INT TERM
 
 # Detect MDM management -- skip personal-only settings on managed machines
 MANAGED=0
-if profiles status -type enrollment 2>/dev/null | grep -q 'MDM enrollment: Yes'; then
+if grep -q 'MDM enrollment: Yes' < <(profiles status -type enrollment 2>/dev/null); then
   MANAGED=1
 fi
 
