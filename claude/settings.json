@@ -229,7 +229,7 @@
       "Edit(**/.prettierrc*)"
     ],
     "defaultMode": "auto",
-    "additionalDirectories": ["~/.claude", "~/.dotfiles"]
+    "additionalDirectories": ["~/.dotfiles"]
   },
   "model": "opus",
   "skillOverrides": {
