@@ -46,6 +46,11 @@ Before the first Claude in Chrome action in a session, ask via AskUserQuestion: 
 
 Research and plan artifacts embed Mermaid. A C4 view comes from the project's `c4-*.mmd` file in the folder `kit code-graph model-dir` prints, edited in place and never drawn ad hoc. It gets the provenance line `/code visual` uses, `Diagram: from <mmd path>`. Every other diagram is drawn, with no provenance line.
 
+## File names
+
+- No session ID, UUID, or GUID in a name Claude chooses for a file, branch, or artifact. Name it for its content, such as `plan-<slug>.md` or `review-<slug>.md`.
+- Claude Code names plan files itself and appends the session ID. Once a plan is approved, move it to `plan-<task-slug>.md` in the same folder, work from that path, and delete the plan-critic's `-agent-` copy.
+
 ## Compaction
 
 When compacting, preserve: the current plan file path and which step is next, every file modified this session, and the check commands run with their last result.
