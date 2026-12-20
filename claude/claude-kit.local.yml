@@ -9,5 +9,11 @@ user_pins: [~/.dotfiles/Brewfile, ~/.tool-versions]
 # and engineering-fundamentals was skipped in sessions that edited files.
 global_skills: [slop-patterns, engineering-fundamentals]
 
+# Only what other people read gets its claims checked: a check on every plan and
+# report slowed each session.
+claims:
+  timeout: 240
+  only: [post]
+
 # Em dashes, smart quotes, and Unicode arrows become ASCII in every edited file.
 sanitize_typography: true
