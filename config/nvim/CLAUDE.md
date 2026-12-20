@@ -30,11 +30,11 @@ Notable files and exceptions:
 - `snacks.lua` - snacks.nvim (picker, explorer, notifier, input, statuscolumn, toggle, indent, dim, words, scope, scroll, bigfile, quickfile)
 - `flash.lua` - flash.nvim (labeled jump via `<leader>j`/`<leader>J`; enhances `/` search and `f`/`t` motions)
 - `harpoon.lua` - harpoon2 (curated file marks; `<leader>ha` add, `<leader>hh` menu, `<leader>h1-4` slots)
-- `nvim-dap.lua` - nvim-dap; all DAP keymaps colocated via lazy `keys`
+- `nvim-dap.lua` - nvim-dap; DAP keymaps colocated via lazy `keys`, except `<leader>du` in `nvim-dap-ui.lua`
 
 **Augroups:**
 
-All custom autocmds belong to a `dotfiles_*` augroup created with `clear = true`, so `:source $MYVIMRC` does not duplicate registrations: `dotfiles_autoreload` (FocusGained/BufEnter checktime), `dotfiles_lsp_attach`, `dotfiles_lsp_codelens`, `dotfiles_treesitter_highlight`, `dotfiles_lint` (linting.lua).
+Custom autocmds go in a `dotfiles_*` augroup created with `clear = true`, so `:source $MYVIMRC` does not duplicate registrations: `dotfiles_autoreload` (FocusGained/BufEnter checktime), `dotfiles_lsp_attach`, `dotfiles_lsp_codelens`, `dotfiles_treesitter_highlight`, `dotfiles_lint` (linting.lua), `dotfiles_orphan_guard` (UILeave, options.lua). Two have no group: the `copilot-chat` FileType autocmd in `copilot.lua` and the `VeryLazy` one in `snacks.lua`.
 
 **Keymap prefix conventions** (leader = `<Space>`):
 

@@ -25,13 +25,13 @@ Apply the four `/simplify` angles while writing each change, so a later `/simpli
 - Efficiency: no I/O or computation that a cache, a caller, or an earlier step already has, and no independent work run one after another. Know the defaults of the client or library before adding a call.
 - Altitude: fix the cause where it lives. A special case added to shared code means the fix sits too shallow.
 
-No banner comments, even to match a file that has them.
+Group code with functions, classes, and blank lines, not banner comments, even in a file that already has banners.
 
 ## Writing for other people
 
 - Tickets, PRs, comments, commits, ADRs, and docs never cite local URLs, local IDs, local paths, scratch files, or unpushed branches, because the reader can't open them.
 - A Linear issue, PR, or commit named in a report carries its URL, copied from the connector or `gh`.
-- Write navigation in words, without arrows.
+- Write navigation in words ("in the stack settings, open Resource destruction"), because arrows read as machine-written.
 - "Needs a ticket" means a draft in scratch. Create the ticket only when I ask for that.
 
 ## Git and CI
@@ -43,10 +43,7 @@ No banner comments, even to match a file that has them.
 
 ## Repo boot
 
-On the first substantive action in a repo:
-
-- No `<repo-context>` block while the project root has a language manifest (package.json, pyproject.toml, go.mod, Cargo.toml, Gemfile, composer.json): say so, the hook should have fired.
-- Dirty tree plus a new-feature task: surface it and ask before proceeding.
+Before starting a new feature on a dirty tree, say so and ask before proceeding.
 
 ## Branches
 
@@ -70,7 +67,7 @@ Before the first Claude in Chrome action in a session, ask via AskUserQuestion: 
 
 ## Diagrams
 
-Research and plan artifacts embed Mermaid. A C4 view comes from the project's `c4-*.mmd` file in the folder `kit code-graph model-dir` prints, edited in place and never drawn ad hoc. It gets the provenance line `/code visual` uses, `Diagram: from <mmd path>`. Every other diagram is drawn, with no provenance line.
+Research and plan artifacts embed Mermaid. A C4 view comes from the project's `c4-*.mmd` file in the folder `kit code-graph model-dir` prints, edited in place and never drawn ad hoc. It gets the provenance line `/code-visual` uses, `Diagram: from <mmd path>`. Every other diagram is drawn, with no provenance line.
 
 ## File names
 
