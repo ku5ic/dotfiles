@@ -4,6 +4,16 @@ Global instructions for Claude Code, every repository, on top of the claude-kit 
 
 ## Skills
 
+Three claude-kit skills hold my standing rules. Follow them for the whole session, and over a memory or a default that conflicts with them.
+
+Each SKILL.md is mostly an index. The rules themselves are in the `reference/` files its "Before | Read" table links, so loading the skill alone isn't enough:
+
+- `kit:kit-rules` covers how to investigate, ask, change code, verify, and report. Load it and read every file in its table before the first tool call.
+- `kit:slop-patterns` covers every sentence a person reads. Load it and read `reference/chat.md` before the first reply. Before writing a commit, PR text, code comment, doc, or UI, read the file its table names for that.
+- `kit:engineering-fundamentals` covers planning a change and every code edit, however small. Load it before either. Before planning, restructuring, reviewing, or writing code that does I/O or handles errors, read the files its table names for that.
+
+Read a reference file once, when its step first comes up, and again after a compaction. A subagent that plans or edits follows all of this too.
+
 `pr` is a name Claude Code reserves, so kit's PR skill only works as `/kit:pr`. A bare `/pr` being unknown is expected, not a kit bug; don't debug it.
 
 ## Writing code
@@ -14,6 +24,22 @@ Apply the four `/simplify` angles while writing each change, so a later `/simpli
 - Simplification: no state that can be derived, no second copy of a block, string, or constant, no name or flag used once, no wrapper that only forwards.
 - Efficiency: no I/O or computation that a cache, a caller, or an earlier step already has, and no independent work run one after another. Know the defaults of the client or library before adding a call.
 - Altitude: fix the cause where it lives. A special case added to shared code means the fix sits too shallow.
+
+No banner comments, even to match a file that has them.
+
+## Writing for other people
+
+- Tickets, PRs, comments, commits, ADRs, and docs never cite local URLs, local IDs, local paths, scratch files, or unpushed branches, because the reader can't open them.
+- A Linear issue, PR, or commit named in a report carries its URL, copied from the connector or `gh`.
+- Write navigation in words, without arrows.
+- "Needs a ticket" means a draft in scratch. Create the ticket only when I ask for that.
+
+## Git and CI
+
+- Each commit needs its own yes. An approved plan or a "continue" doesn't cover the next commit.
+- When to open a PR is my decision, so don't offer or draft one at the end of a plan.
+- Reference GitHub Actions by version tag, never by commit SHA.
+- Don't save a project verify skill unless I ask, even when `/verify` says to, because it overlaps the built-in one.
 
 ## Repo boot
 

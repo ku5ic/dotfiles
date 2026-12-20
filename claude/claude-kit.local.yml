@@ -5,5 +5,9 @@
 # The Brewfile pins tools for every project.
 user_pins: [~/.dotfiles/Brewfile, ~/.tool-versions]
 
-# Required every session: chat replies and terminal drafts never pass a file gate.
-global_skills: [slop-patterns]
+# Required every session: chat replies and terminal drafts never pass a file gate,
+# and engineering-fundamentals was skipped in sessions that edited files.
+global_skills: [slop-patterns, engineering-fundamentals]
+
+# Em dashes, smart quotes, and Unicode arrows become ASCII in every edited file.
+sanitize_typography: true
