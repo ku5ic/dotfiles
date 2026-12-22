@@ -57,6 +57,7 @@ brew 'ast-grep'         # structural code search and rewrite, complements ripgre
 brew 'ctags'            # tag generator for code navigation
 brew 'git-quick-stats'  # contributor and churn stats per area, for finding who to ask
 brew 'hyperfine'        # command-line benchmarking tool
+brew 'jscpd'            # copy-paste detector across languages, for duplicated code
 brew 'scc'              # per-file size and complexity counter, ranks hotspots alongside tokei
 brew 'tokei'            # source code line counter by language
 
@@ -66,6 +67,7 @@ brew 'bats-core'   # bash test framework used by tests/guard-bash.bats
 brew 'shellcheck'  # static analysis for shell scripts, used by claude-kit's format-dispatch hook and run-checks
 brew 'shfmt'       # formatter for shell scripts
 brew 'stylua'      # formatter for Lua code
+brew 'zizmor'      # security scanner for GitHub Actions workflows, complements actionlint
 
 # Language servers, run by Claude Code's code intelligence plugins
 brew 'gopls'                       # Go server for the gopls-lsp plugin
@@ -109,10 +111,13 @@ brew 'ssh-copy-id'  # helper for installing public keys onto remote hosts
 brew 'wget'         # downloader for HTTP and FTP in scripts
 
 # Security and secrets
-brew 'gitleaks'    # secret scanner for git repositories
-brew 'gnupg'       # cryptography and signing tool for SSH and Git commit verification
-brew 'trufflehog'  # deep secrets scanner for git history, broader credential coverage than gitleaks
-brew 'ykman'       # authenticator CLI for managing Yubikeys, used by GitHub and 1Password
+brew 'gitleaks'     # secret scanner for git repositories
+brew 'gnupg'        # cryptography and signing tool for SSH and Git commit verification
+brew 'osv-scanner'  # known-vulnerability scanner for lockfiles
+brew 'semgrep'      # rule-based scanner for security flaws in code
+brew 'trivy'        # misconfiguration scanner for Terraform, Dockerfiles, and Kubernetes manifests
+brew 'trufflehog'   # deep secrets scanner for git history, broader credential coverage than gitleaks
+brew 'ykman'        # authenticator CLI for managing Yubikeys, used by GitHub and 1Password
 
 # Neovim dependencies
 brew 'cmake'            # build system required by Neovim plugins with native components
