@@ -6,13 +6,13 @@ Global instructions for Claude Code, every repository, on top of the claude-kit 
 
 Three claude-kit skills hold my standing rules. Follow them for the whole session, and over a memory or a default that conflicts with them.
 
-Each SKILL.md is mostly an index. The rules themselves are in the `reference/` files its "Before | Read" table links, so loading the skill alone isn't enough. At the start of every session, load all three and read every file in each table, whatever the task, because a file you judge doesn't apply gets skipped:
+Each SKILL.md is mostly an index. The rules themselves are in the `reference/` files its "Before | Read" table links, so loading the skill alone isn't enough. All three arrive loaded at the start of every session. Read every file in each table then, whatever the task, because a file you judge doesn't apply gets skipped:
 
 - `kit:kit-rules` covers how to investigate, ask, change code, verify, and report.
 - `kit:slop-patterns` covers every sentence a person reads.
 - `kit:engineering-fundamentals` covers planning a change and every code edit, however small.
 
-Read them all again after a compaction. Every subagent follows this too.
+Read them all again after a compaction. A subagent reads what its own definition names, else all of them.
 
 `pr` is a name Claude Code reserves, so kit's PR skill only works as `/kit:pr`. A bare `/pr` being unknown is expected, not a kit bug; don't debug it.
 
