@@ -256,6 +256,7 @@
   "worktree": {
     "baseRef": "fresh"
   },
+  "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
     "command": "~/.claude/plugins/marketplaces/ku5ic/bin/kit statusline",
@@ -288,6 +289,7 @@
     }
   },
   "outputStyle": "Concise",
+  "bashOutputMaxChars": 10000,
   "feedbackDrafts": "off",
   "spinnerTipsEnabled": false,
   "modelSettings": {
@@ -307,9 +309,7 @@
   "pluginConfigs": {
     "kit@ku5ic": {
       "options": {
-        "preset": "default",
-        "reply_length": "terse",
-        "reply_slack": "25%"
+        "preset": "default"
       }
     }
   },
@@ -335,6 +335,5 @@
     ],
     "hard_deny": ["$defaults"]
   },
-  "voiceEnabled": true,
-  "workflowKeywordTriggerEnabled": false
+  "voiceEnabled": true
 }
