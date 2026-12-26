@@ -92,45 +92,6 @@ strip_wrapping_punct() {
   printf '%s\n' "$s"
 }
 
-mode="open"
-if [ "${1:-}" = "--print" ]; then
-  mode="print"
-  shift
-fi
-
-target="${1:-}"
-if [ -z "$target" ]; then
-  if [ "$mode" = "open" ]; then
-    notify "empty target"
-  fi
-  exit 1
-fi
-
-trimmed="$(strip_wrapping_punct "$target")"
-
-if [ "$mode" = "print" ]; then
-  # A capture that is punctuation all the way down trims to nothing. Copying
-  # that would silently clobber the clipboard, so hand back the raw match.
-  if [ -n "$trimmed" ]; then
-    printf '%s' "$trimmed"
-  else
-    printf '%s' "$target"
-  fi
-  exit 0
-fi
-
-if [ -z "$trimmed" ]; then
-  notify "empty target"
-  exit 1
-fi
-
-# URLs and other schemes go straight to Launch Services.
-case "$trimmed" in
-*://* | mailto:* | file:*)
-  launch "$trimmed" "open failed"
-  ;;
-esac
-
 # Expand a leading ~ or ~user manually. Bash only expands tildes in unquoted
 # tokens at command position, not inside quoted variable values, so the raw
 # captured string `~/foo` would otherwise be checked as a literal path.
@@ -177,18 +138,91 @@ resolve() {
   return 1
 }
 
+# The file a captured path names, its ~ expanded and a :line or :line:col
+# suffix dropped.
+locate() {
+  local expanded
+  expanded="$(expand_tilde "$1")"
+  if resolve "$expanded"; then
+    return 0
+  fi
+  if [[ "$expanded" =~ ^(.+):[0-9]+(:[0-9]+)?$ ]]; then
+    resolve "${BASH_REMATCH[1]}"
+    return
+  fi
+  return 1
+}
+
+# @thumbs-regexp-1 lets a path hold spaces, so a match can run on into the
+# words after it. Drop words from the end until the path is on disk. One that
+# never is ends at its first space, as every path hint did before.
+end_path() {
+  local s="$1" candidate
+  # shellcheck disable=SC2088  # case patterns; literal tilde is intentional
+  case "$s" in
+  /*' '* | "~"*' '* | ./*' '* | ../*' '*) ;;
+  *)
+    printf '%s\n' "$s"
+    return
+    ;;
+  esac
+  while [[ "$s" == *' '* ]]; do
+    candidate="$(strip_wrapping_punct "$s")"
+    if locate "$candidate" >/dev/null; then
+      printf '%s\n' "$candidate"
+      return
+    fi
+    s="${s% *}"
+  done
+  printf '%s\n' "$s"
+}
+
+mode="open"
+if [ "${1:-}" = "--print" ]; then
+  mode="print"
+  shift
+fi
+
+target="${1:-}"
+if [ -z "$target" ]; then
+  if [ "$mode" = "open" ]; then
+    notify "empty target"
+  fi
+  exit 1
+fi
+
+target="$(end_path "$target")"
+trimmed="$(strip_wrapping_punct "$target")"
+
+if [ "$mode" = "print" ]; then
+  # A capture that is punctuation all the way down trims to nothing. Copying
+  # that would silently clobber the clipboard, so hand back the raw match.
+  if [ -n "$trimmed" ]; then
+    printf '%s' "$trimmed"
+  else
+    printf '%s' "$target"
+  fi
+  exit 0
+fi
+
+if [ -z "$trimmed" ]; then
+  notify "empty target"
+  exit 1
+fi
+
+# URLs and other schemes go straight to Launch Services.
+case "$trimmed" in
+*://* | mailto:* | file:*)
+  launch "$trimmed" "open failed"
+  ;;
+esac
+
 # Raw before trimmed: a file whose name genuinely ends in punctuation still
 # wins over the stripped interpretation of the same string.
 resolved=""
 for candidate in "$target" "$trimmed"; do
-  expanded="$(expand_tilde "$candidate")"
-  if resolved="$(resolve "$expanded")"; then
+  if resolved="$(locate "$candidate")"; then
     break
-  fi
-  if [[ "$expanded" =~ ^(.+):[0-9]+(:[0-9]+)?$ ]]; then
-    if resolved="$(resolve "${BASH_REMATCH[1]}")"; then
-      break
-    fi
   fi
 done
 

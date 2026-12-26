@@ -59,6 +59,58 @@ handle() {
   [ "$output" = 'https://a.com/b' ]
 }
 
+@test "a path with spaces opens whole" {
+  mkdir 'My Notes'
+  touch 'My Notes/a plan.md'
+  run handle "$PWD/My Notes/a plan.md"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$PWD/My Notes/a plan.md" ]
+}
+
+@test "words after a path with spaces are dropped until it exists" {
+  mkdir 'My Notes'
+  touch 'My Notes/plan.md'
+  run handle "$PWD/My Notes/plan.md, then read other.md"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$PWD/My Notes/plan.md" ]
+}
+
+@test "a line number after a path with spaces is dropped to open it" {
+  mkdir 'My Notes'
+  touch 'My Notes/plan.md'
+  run handle "$PWD/My Notes/plan.md:12"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$PWD/My Notes/plan.md" ]
+}
+
+@test "a path with spaces that isn't on disk ends at its first space" {
+  run handle '/no such/plan.md'
+  [ "$status" -eq 0 ]
+  [ "$output" = '/no' ]
+}
+
+@test "--print copies a path with spaces and drops the words after it" {
+  mkdir 'My Notes'
+  touch 'My Notes/plan.md'
+  run handle --print "$PWD/My Notes/plan.md and other.md"
+  [ "$status" -eq 0 ]
+  [ "$output" = "$PWD/My Notes/plan.md" ]
+}
+
+@test "--print keeps the ~ of a path with spaces" {
+  mkdir 'My Notes'
+  touch 'My Notes/plan.md'
+  HOME="$PWD" run handle --print '~/My Notes/plan.md and other.md'
+  [ "$status" -eq 0 ]
+  [ "$output" = '~/My Notes/plan.md' ]
+}
+
+@test "text with spaces that isn't a path is copied whole" {
+  run handle --print 'two words'
+  [ "$status" -eq 0 ]
+  [ "$output" = 'two words' ]
+}
+
 @test "--print still copies the trimmed target without launching" {
   run handle --print '(github.com/x/y).'
   [ "$status" -eq 0 ]
