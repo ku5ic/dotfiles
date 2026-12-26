@@ -15,9 +15,5 @@ claims:
   timeout: 240
   only: [post]
 
-# A reply may run a quarter past its word target. kit 0.15.0 has no /config row
-# for this.
-reply_slack: 25%
-
 # Em dashes, smart quotes, and Unicode arrows become ASCII in every edited file.
 sanitize_typography: true
